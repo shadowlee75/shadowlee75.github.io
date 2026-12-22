@@ -3,9 +3,9 @@
 <b>LOOP RGV　/　V3</b><h1>GitHub Pages 배포 확인</h1>
 <p>현재 브라우저에서 공개 사이트의 HTML을 읽고 이 페이지에 기록된 배포본과 SHA-256 값을 비교합니다. 검사 결과는 이 화면에서만 처리합니다.</p>
 <main></main><strong id=summary role=status>확인 중…</strong><button onclick="location.reload()">다시 확인</button>
-<p>두 파일이 일치하면 논문 비교 분석에서 ‘이 조건으로 V3 자동 실행’을 선택하세요. 기본 균등 450 PLT/h의 기준은 18대, 452.375 PLT/h, 15개 대수 일치입니다.</p>
+<p>두 파일이 일치하면 논문 비교 분석에서 ‘이 조건으로 V3 자동 실행’을 선택하세요. 곡선 간격을 반영한 균등 450 PLT/h의 기준은 20대, 452.750 PLT/h, 15개 대수 일치입니다.</p>
 <script>
-const expected={"comparison/index.html": "b3b0d63cd5b7ed64f4f22ebcd651c453e10ee166a2d3dec5475c6123134b0990", "v3/index.html": "7919eb1f6dc80db6cbd31c4416f3c1e229438fecaa5c7380b1538a0a2bf30f2a"},base='https://shadowlee75.github.io/Loop-RGV-Checker/'
+const expected={"comparison/index.html": "5efbb2c8a66e337e8733310068f6e4f19dcc06d81334e06d0275f481c38dfb05", "v3/index.html": "af756f2b6ef523f3ec3a9733d5c5e8613f3fa0f4c12f2660ec051da1b96a6cc8"},base='https://shadowlee75.github.io/Loop-RGV-Checker/'
 Promise.all(Object.entries(expected).map(async ([path,hash])=>{
  const card=document.createElement('section')
  document.querySelector('main').append(card)

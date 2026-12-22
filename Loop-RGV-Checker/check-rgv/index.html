@@ -1,0 +1,25 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Loop RGV 배포 확인</title>
+<style>body{font:16px/1.7 system-ui;background:#eff5f6;color:#14344a;margin:7vh auto;padding:18px;max-width:700px;word-break:keep-all}section{background:white;border-radius:14px;padding:20px;margin:14px 0}b,a{color:#006a61}h1{font-size:27px}strong{display:block;margin:10px 0}small{display:block;color:#486278}button{background:#07695d;color:white;border:none;border-radius:6px;padding:10px 16px;font:inherit}</style>
+<b>LOOP RGV　/　V3</b><h1>GitHub Pages 배포 확인</h1>
+<p>현재 브라우저에서 공개 사이트의 HTML을 읽고 이 페이지에 기록된 배포본과 SHA-256 값을 비교합니다. 검사 결과는 이 화면에서만 처리합니다.</p>
+<main></main><strong id=summary role=status>확인 중…</strong><button onclick="location.reload()">다시 확인</button>
+<p>두 파일이 일치하면 논문 비교 분석에서 ‘이 조건으로 V3 자동 실행’을 선택하세요. 기본 균등 450 PLT/h의 기준은 18대, 452.375 PLT/h, 15개 대수 일치입니다.</p>
+<script>
+const expected={"comparison/index.html": "b3b0d63cd5b7ed64f4f22ebcd651c453e10ee166a2d3dec5475c6123134b0990", "v3/index.html": "7919eb1f6dc80db6cbd31c4416f3c1e229438fecaa5c7380b1538a0a2bf30f2a"},base='https://shadowlee75.github.io/Loop-RGV-Checker/'
+Promise.all(Object.entries(expected).map(async ([path,hash])=>{
+ const card=document.createElement('section')
+ document.querySelector('main').append(card)
+ card.innerHTML='<a target="_blank" rel="noopener noreferrer" href="'+base+path+'">'+(path.startsWith('v3')?'V3 시뮬레이션':'논문 비교 분석')+' ↗</a><strong>확인 중…</strong><small></small>'
+ const status=card.querySelector('strong')
+ try{
+ const r=await fetch(base+path+'?check='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)})
+ if(!r.ok){status.textContent='판정 보류 · HTTP '+r.status;return null}
+ const bytes=await crypto.subtle.digest('SHA-256',await r.arrayBuffer())
+ const actual=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')
+ status.textContent=actual===hash?'일치 · 배포 기준 파일':'다른 파일 · 버전 확인 필요'
+ status.style.color=actual===hash?'#087663':'#9b4100'
+ card.querySelector('small').textContent='배포본 '+hash.slice(0,14)+' · 웹 '+actual.slice(0,14)
+ return actual===hash
+ }catch(e){status.textContent='판정 보류 · 브라우저의 외부 요청 제한 또는 네트워크 오류';return null}
+})).then(a=>document.querySelector('#summary').textContent=a.every(Boolean)?'2개 파일 모두 일치':a.includes(false)?'배포 기준과 다른 파일이 있습니다.':'버전을 확인할 수 없는 파일이 있습니다.')
+</script></html>

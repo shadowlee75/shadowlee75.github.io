@@ -5,7 +5,7 @@
 <main></main><strong id=summary role=status>확인 중…</strong><button onclick="location.reload()">다시 확인</button>
 <p>두 파일이 일치하면 논문 비교 분석에서 ‘이 조건으로 V3 자동 실행’을 선택하세요. 곡선 간격을 반영한 균등 450 PLT/h의 기준은 20대, 452.750 PLT/h, 15개 대수 일치입니다.</p>
 <script>
-const expected={"comparison/index.html": "35739b5db2b134f85fee989507103cf724578a78265919181a81b2604a09cfbb", "v3/index.html": "c1f03579b4b3076f8e7b112f5b5328cd161f82c2da713743733cccffd66be074"},base='https://shadowlee75.github.io/Loop-RGV-Checker/'
+const expected={"comparison/index.html": "6042ca67fd7c0fbf3ac2f6bdd35892f4e2e6562f45afc023a72f457ab07c2aa5", "v3/index.html": "6e6ec836d704dc41ab5e72a3be7c13d3f5ddaf53a9c49624176dc5733c2c14d9"},base='https://shadowlee75.github.io/Loop-RGV-Checker/'
 Promise.all(Object.entries(expected).map(async ([path,hash])=>{
  const card=document.createElement('section')
  document.querySelector('main').append(card)
